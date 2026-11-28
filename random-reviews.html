@@ -26,6 +26,128 @@
   />
 
   <style>
+/* =========================================================
+   SEAMLESS REVIEWS NAVIGATION
+   ========================================================= */
+
+.reviews-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 15px max(24px, calc((100% - 1100px) / 2));
+
+  background: linear-gradient(
+    120deg,
+    rgba(5, 42, 74, 0.96),
+    rgba(43, 88, 118, 0.96),
+    rgba(78, 67, 118, 0.96)
+  );
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 5px 20px rgba(5, 42, 74, 0.12);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.reviews-nav .nav-brand {
+  flex-shrink: 0;
+
+  color: #ffffff;
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.reviews-nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews-nav ul a {
+  position: relative;
+  display: inline-block;
+
+  padding: 7px 0;
+
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.reviews-nav ul a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #9bd9ed, #c8b8f0);
+
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.reviews-nav ul a:hover,
+.reviews-nav ul a:focus-visible {
+  color: #ffffff;
+}
+
+.reviews-nav ul a:hover::after,
+.reviews-nav ul a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .reviews-nav {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .reviews-nav ul {
+    justify-content: center;
+    gap: 4px 20px;
+  }
+
+  .reviews-nav ul a {
+    font-size: 0.82rem;
+  }
+
+  .reviews-nav .nav-brand {
+    font-size: 1rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reviews-nav ul a,
+  .reviews-nav ul a::after {
+    transition: none;
+  }
+}
     /* =========================================================
        PAGE
        ========================================================= */
@@ -623,6 +745,17 @@
 </head>
 
 <body>
+  <!-- TOP NAVIGATION -->
+<nav class="reviews-nav" aria-label="Main navigation">
+  
+
+  <ul>
+    <li><a href="index.html#home">Home</a></li>
+    <li><a href="index.html#portfolio">Portfolio</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
 
   <!-- =======================================================
        HEADER
