@@ -28,6 +28,30 @@
   />
 
   <style>
+
+    .navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .logo img {
+  display: block;
+  height: 44px;
+  width: auto;              /* keeps the logo's own shape */
+  max-width: 120px;
+  object-fit: contain;
+  border-radius: 8px;       /* use 50% for a circle */
+}
+
+@media (max-width: 700px) {
+  .navbar .logo img { height: 34px; }
+}
+
+@media (max-width: 480px) {
+  .navbar .logo { justify-content: center; }   /* the navbar stacks on very small phones */
+  .navbar .logo img { height: 30px; }
+}
     /* =========================================================
        FLOATING WHATSAPP BUTTON
        ========================================================= */
@@ -141,6 +165,11 @@
   <header class="navbar">
 
     <div class="logo">
+      <img
+        src="assets/images/BleevCreations.jpg.jpeg"
+        alt="Bleev Creations logo"
+      />
+
       Bleev Creations
     </div>
 

@@ -1464,12 +1464,103 @@
 
     }
 
+        /* =========================================================
+       TOP NAVIGATION
+       Top right, see-through over the header image.
+       Turns into the site's gradient bar once you scroll.
+       ========================================================= */
+
+    .category-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+
+      display: flex;
+      justify-content: flex-end;
+
+      padding: 20px 40px;
+
+      background: transparent;
+      pointer-events: none;        /* only the links catch clicks while see-through */
+
+      transition:
+        background 0.35s ease,
+        padding 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .category-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      display: flex;
+      align-items: center;
+      gap: 30px;
+
+      pointer-events: auto;
+    }
+
+    .category-nav a {
+      display: block;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+
+      transition:
+        color 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .category-nav a:hover { color: #ffcc66; }
+
+    .category-nav a.active { border-bottom-color: #d4af37; }
+
+    .category-nav.scrolled {
+      padding: 12px 40px;
+
+      background: linear-gradient(to right, #2b5876, #4e4376);
+
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+
+      pointer-events: auto;
+    }
+
+    @media (max-width: 700px) {
+      .category-nav          { padding: 14px 16px; }
+      .category-nav.scrolled { padding: 10px 16px; }
+      .category-nav ul       { gap: 16px; }
+      .category-nav a        { font-size: 0.85rem; }
+    }
+
+    @media (max-width: 380px) {
+      .category-nav ul { gap: 12px; }
+      .category-nav a  { font-size: 0.78rem; }
+    }
+
   </style>
 
 </head>
 
 
 <body>
+
+    <!-- TOP NAVIGATION -->
+  <nav class="category-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#portfolio" class="active">Portfolio</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
 
 
   <!-- =========================================================
@@ -1781,6 +1872,21 @@
     let imageList = [];
 
     let currentIndex = 0;
+
+
+        /* =========================================================
+       TOP NAVIGATION: solid bar after scrolling
+       ========================================================= */
+
+    const topNav = document.querySelector(".category-nav");
+
+    function updateTopNav() {
+      topNav.classList.toggle("scrolled", window.scrollY > 40);
+    }
+
+    window.addEventListener("scroll", updateTopNav, { passive: true });
+
+    updateTopNav();
 
 
     /* =========================================================

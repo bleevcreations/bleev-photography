@@ -156,7 +156,7 @@ p {
   /* The whole cover image is always visible (never cropped).
      The gradient behind it matches the image's dark edges. */
   background:
-    url("../assets/images/cover.png") no-repeat center / contain,
+    url("../assets/images/BleevCreationsHome.png") no-repeat center / contain,
     linear-gradient(to right, #181b1e 50%, #0d0e12 50%);
 
   /* 56.25vw = 16:9, the image's own shape. On short, wide screens the
